@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "title": "zrobić zakupy",
+    "details": "kupić chleb, masło, wędlinę",
+    "deadline": "2026-03-31T19:30",
+    "completed": false,
+    "difficulty": 5
+  },
+  {
+    "id": 2,
+    "title": "oddać projekt",
+    "details": "napisać aplikację w React",
+    "deadline": "2026-04-01T23:59",
+    "completed": false,
+    "difficulty": 8
+  }
+]
