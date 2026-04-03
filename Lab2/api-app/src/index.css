@@ -1,0 +1,95 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #181825;
+  color: #cdd6f4;
+  margin: 0;
+  padding: 20px;
+}
+.app-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #313244;
+  border-radius: 8px;
+}
+button {
+  padding: 10px 15px;
+  cursor: pointer;
+  background: #89b4fa;
+  color: #11111b;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+}
+.status-indicator {
+  margin-left: auto;
+  font-size: 14px;
+}
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.badge.api { background: #a6e3a1; color: #11111b; }
+.badge.local { background: #cba6f7; color: #11111b; }
+
+.list-wrapper {
+  background: #1e1e2e;
+  border: 1px solid #45475a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 15px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #313244;
+}
+
+.list-row.api {
+  border-left: 5px solid #a6e3a1;
+}
+.list-row.local {
+  border-left: 5px solid #cba6f7;
+  font-family: monospace;
+  opacity: 0.9;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #f5e0dc;
+}
+.details {
+  font-size: 14px;
+  color: #bac2de;
+}
+.api-extra {
+  font-size: 12px;
+  color: #a6e3a1;
+}
+.empty-state {
+  padding: 40px;
+  text-align: center;
+  color: #6c7086;
+}
