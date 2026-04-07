@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { FixedSizeList as List } from 'react-window';
 import './index.css';
 
-const API_URL = 'https://rickandmortyapi.com/api/character';
-const STORAGE_KEY = 'rick_morty_data_v1';
+const API_URL = 'https://restcountries.com/v3.1/all?fields=name,capital,population,flags,cca3,region,subregion';
+const STORAGE_KEY = 'countries_data_v1';
 
 export default function App() {
   const [data, setData] = useState([]);
@@ -18,16 +18,22 @@ export default function App() {
       return;
     }
 
-    try {
+try {
       const response = await fetch(API_URL);
       const result = await response.json();
-      const fullData = result.results;
+
+      const fullData = Array.isArray(result) ? result : (result.results || []);
+
+      if (!Array.isArray(fullData) || fullData.length === 0) {
+         throw new Error(`Nieprawidłowy ładunek danych API: ${JSON.stringify(result)}`);
+      }
 
       const subsetData = fullData.map(item => ({
-        id: item.id,
-        name: item.name,
-        species: item.species,
-        image: item.image
+        id: item.cca3 || item.name?.common,
+        name: item.name?.common || item.name,
+        capital: item.capital ? (Array.isArray(item.capital) ? item.capital[0] : item.capital) : 'Brak',
+        population: item.population || 0,
+        flag: item.flags?.svg || item.image
       }));
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(subsetData));
@@ -47,15 +53,19 @@ export default function App() {
 
   const Row = ({ index, style }) => {
     const item = data[index];
+    const name = item.name?.common || item.name;
+    const capital = item.capital ? (Array.isArray(item.capital) ? item.capital[0] : item.capital) : 'Brak';
+    const flag = item.flags?.svg || item.flag;
+
     return (
       <div style={style} className={`list-row ${dataSource}`}>
-        <img src={item.image} alt={item.name} className="avatar" />
+        <img src={flag} alt={name} className="avatar" style={{ borderRadius: '4px' }} />
         <div className="info">
-          <span className="title">{item.name}</span>
-          <span className="details">Gatunek: {item.species}</span>
+          <span className="title">{name}</span>
+          <span className="details">Stolica: {capital} | Populacja: {item.population}</span>
           {dataSource === 'api' && (
             <span className="api-extra">
-              Status: {item.status} | Lokalizacja: {item.location?.name}
+              Region: {item.region} | Subregion: {item.subregion}
             </span>
           )}
         </div>
