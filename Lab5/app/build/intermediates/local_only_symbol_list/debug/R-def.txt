@@ -1,0 +1,18 @@
+R_DEF: Internal format may change without notice
+local
+drawable status_done
+drawable status_overdue
+drawable status_undone
+id btnDone
+id btnUndone
+id imgDetailStatus
+id imgStatus
+id listView
+id tvDeadline
+id tvDetailDeadline
+id tvDetailDesc
+id tvDetailTitle
+id tvTitle
+layout activity_detail
+layout activity_main
+layout list_item

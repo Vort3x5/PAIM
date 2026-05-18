@@ -1,0 +1,26 @@
+[
+    {
+        "merged": "com.example.taskapp-merged_res-31:/layout_activity_detail.xml.flat",
+        "source": "com.example.taskapp-main-33:/layout/activity_detail.xml"
+    },
+    {
+        "merged": "com.example.taskapp-merged_res-31:/drawable_status_overdue.xml.flat",
+        "source": "com.example.taskapp-main-33:/drawable/status_overdue.xml"
+    },
+    {
+        "merged": "com.example.taskapp-merged_res-31:/layout_list_item.xml.flat",
+        "source": "com.example.taskapp-main-33:/layout/list_item.xml"
+    },
+    {
+        "merged": "com.example.taskapp-merged_res-31:/drawable_status_done.xml.flat",
+        "source": "com.example.taskapp-main-33:/drawable/status_done.xml"
+    },
+    {
+        "merged": "com.example.taskapp-merged_res-31:/drawable_status_undone.xml.flat",
+        "source": "com.example.taskapp-main-33:/drawable/status_undone.xml"
+    },
+    {
+        "merged": "com.example.taskapp-merged_res-31:/layout_activity_main.xml.flat",
+        "source": "com.example.taskapp-main-33:/layout/activity_main.xml"
+    }
+]
